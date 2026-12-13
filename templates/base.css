@@ -48,7 +48,7 @@ h1 { margin: 0; font-weight: 800; letter-spacing: -0.02em; white-space: pre-line
 pre.code {
   margin: 0; padding: 40px 44px; border-radius: 20px; background: var(--code-bg);
   font-family: var(--mono); font-size: 29px; line-height: 1.6; color: var(--cream);
-  white-space: pre-wrap; word-break: break-all;
+  white-space: pre-wrap; word-break: keep-all; overflow-wrap: anywhere;
 }
 pre.code .prompt { color: var(--muted); user-select: none; }
 
