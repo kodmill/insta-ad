@@ -1,0 +1,69 @@
+@font-face { font-family: Pretendard; font-weight: 400; src: url(fonts/Pretendard-Regular.woff2) format("woff2"); }
+@font-face { font-family: Pretendard; font-weight: 600; src: url(fonts/Pretendard-SemiBold.woff2) format("woff2"); }
+@font-face { font-family: Pretendard; font-weight: 700; src: url(fonts/Pretendard-Bold.woff2) format("woff2"); }
+@font-face { font-family: Pretendard; font-weight: 800; src: url(fonts/Pretendard-ExtraBold.woff2) format("woff2"); }
+@font-face { font-family: "JetBrains Mono"; font-weight: 400; src: url(fonts/jetbrains-mono-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: "JetBrains Mono"; font-weight: 700; src: url(fonts/jetbrains-mono-latin-700-normal.woff2) format("woff2"); }
+
+/* codemill CI: ink, amber, cream. muted, code-bg는 대비 4.5:1 이상을 확인한 파생 톤입니다 */
+:root {
+  --ink: #1A1D21;
+  --amber: #E0952B;
+  --cream: #F5F1E8;
+  --muted: #A8A39A;
+  --code-bg: #262A30;
+  --sans: Pretendard, sans-serif;
+  /* JetBrains Mono에는 한글이 없어서 Pretendard로 넘깁니다 */
+  --mono: "JetBrains Mono", Pretendard, monospace;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  width: 1080px; height: 1350px; overflow: hidden;
+  background: var(--ink); color: var(--cream);
+  font-family: var(--sans);
+  word-break: keep-all; overflow-wrap: break-word;
+  -webkit-font-smoothing: antialiased;
+}
+
+.slide { width: 1080px; height: 1350px; padding: 88px 88px 80px; display: flex; flex-direction: column; }
+.top { display: flex; justify-content: space-between; align-items: baseline; font-size: 28px; font-weight: 600; }
+.tag { color: var(--amber); }
+.page { color: var(--muted); font-family: var(--mono); font-weight: 400; }
+.content { flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column; }
+.foot { display: flex; justify-content: space-between; align-items: center; height: 64px; color: var(--muted); font-size: 26px; }
+.foot img.symbol { height: 48px; }
+.foot img.wordmark { height: 56px; }
+
+h1 { margin: 0; font-weight: 800; letter-spacing: -0.02em; white-space: pre-line; }
+.body { white-space: pre-line; }
+.ic { font-family: var(--mono); color: var(--amber); font-size: 0.9em; white-space: nowrap; }
+
+/* 본문 장 */
+.slide.body-slide .content { justify-content: flex-start; padding-top: 96px; gap: 44px; }
+.slide.body-slide h1 { font-size: 64px; line-height: 1.25; }
+.slide.body-slide .body { font-size: 36px; line-height: 1.6; }
+
+pre.code {
+  margin: 0; padding: 40px 44px; border-radius: 20px; background: var(--code-bg);
+  font-family: var(--mono); font-size: 29px; line-height: 1.6; color: var(--cream);
+  white-space: pre-wrap; word-break: break-all;
+}
+pre.code .prompt { color: var(--muted); user-select: none; }
+
+/* 표지 */
+.slide.cover .content { justify-content: center; gap: 40px; }
+.slide.cover .cmd { font-family: var(--mono); font-weight: 700; font-size: 72px; color: var(--amber); }
+.slide.cover .cmd .prompt { color: var(--muted); font-weight: 400; }
+.slide.cover h1 { font-size: 100px; line-height: 1.18; }
+.slide.cover .body { font-size: 42px; line-height: 1.5; color: var(--muted); }
+
+/* 정리 */
+.slide.summary .content { padding-top: 80px; gap: 48px; }
+.slide.summary h1 { font-size: 64px; }
+.slide.summary ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 26px; }
+.slide.summary li { display: grid; grid-template-columns: 430px 1fr; align-items: baseline; font-size: 34px; line-height: 1.45; }
+.slide.summary li .ic { font-size: 30px; }
+.slide.summary .note { margin-top: 8px; padding: 32px 40px; border-radius: 20px; background: var(--code-bg); font-size: 32px; line-height: 1.6; }
+.slide.summary .cta { margin-top: auto; margin-bottom: 40px; font-size: 36px; font-weight: 700; }

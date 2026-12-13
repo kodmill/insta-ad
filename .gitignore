@@ -1,0 +1,6 @@
+node_modules/
+.env
+.env.*
+settings.local.json
+.DS_Store
+posts/*/html/
