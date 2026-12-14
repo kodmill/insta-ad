@@ -51,6 +51,7 @@ pre.code {
   white-space: pre-wrap; word-break: keep-all; overflow-wrap: anywhere;
 }
 pre.code .prompt { color: var(--muted); user-select: none; }
+pre.code .file { display: block; margin-bottom: 20px; font-size: 24px; color: var(--muted); }
 
 /* 표지 */
 .slide.cover .content { justify-content: center; gap: 40px; }

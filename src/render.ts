@@ -8,6 +8,8 @@ export interface Slide {
   heading: string;
   body: string;
   code?: string;
+  // 있으면 코드 블록을 셸 명령이 아니라 이 이름의 파일 내용으로 보여 줍니다.
+  file?: string;
   kicker?: string;
 }
 
@@ -45,13 +47,15 @@ const inline = (s: string) =>
 
 type Highlighter = Awaited<ReturnType<typeof createHighlighter>>;
 
-function codeBlock(hl: Highlighter, code: string): string {
-  const { tokens } = hl.codeToTokens(code, { lang: "bash", theme: "codemill" });
+function codeBlock(hl: Highlighter, code: string, file?: string): string {
+  const lang = file?.endsWith(".md") ? "markdown" : "bash";
+  const { tokens } = hl.codeToTokens(code, { lang, theme: "codemill" });
   const lines = tokens.map((line, i) => {
-    const prompt = i === 0 ? '<span class="prompt">$ </span>' : "";
+    const prompt = i === 0 && !file ? '<span class="prompt">$ </span>' : "";
     return prompt + line.map((t) => `<span style="color:${t.color}">${esc(t.content)}</span>`).join("");
   });
-  return `<pre class="code">${lines.join("\n")}</pre>`;
+  const head = file ? `<span class="file">${esc(file)}</span>` : "";
+  return `<pre class="code">${head}${lines.join("\n")}</pre>`;
 }
 
 function page(post: Post, i: number, inner: string, kind: string, foot: string): string {
@@ -88,14 +92,14 @@ function slideHtml(post: Post, i: number, hl: Highlighter): string {
       <div class="cta">저장해 두고 필요할 때 꺼내 보세요.</div>`, "summary",
       `<img class="wordmark" src="brand/codemill-wordmark-dark.svg" alt="codemill"><span></span>`);
   }
-  const code = s.code ? codeBlock(hl, s.code) : "";
+  const code = s.code ? codeBlock(hl, s.code, s.file) : "";
   return page(post, i, `<h1>${esc(s.heading)}</h1><div class="body">${inline(s.body)}</div>${code}`, "body-slide",
     `<img class="symbol" src="brand/codemill-symbol-dark.svg" alt="codemill"><span></span>`);
 }
 
 export async function render(postDir: string): Promise<{ png: string[]; jpg: string[] }> {
   const post: Post = JSON.parse(await readFile(path.join(postDir, "post.json"), "utf8"));
-  const hl = await createHighlighter({ themes: [theme], langs: ["bash"] });
+  const hl = await createHighlighter({ themes: [theme], langs: ["bash", "markdown"] });
   for (const d of ["html", "png", "jpg"]) await mkdir(path.join(postDir, d), { recursive: true });
 
   const browser = await chromium.launch();
