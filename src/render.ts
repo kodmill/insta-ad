@@ -24,11 +24,11 @@ export interface Post {
 }
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const TEMPLATES = path.join(ROOT, "templates");
+export const TEMPLATES = path.join(ROOT, "templates");
 const W = 1080;
 const H = 1350;
 
-const theme: ThemeRegistration = {
+export const theme: ThemeRegistration = {
   name: "codemill",
   type: "dark",
   colors: { "editor.background": "#262A30", "editor.foreground": "#F5F1E8" },
@@ -39,10 +39,10 @@ const theme: ThemeRegistration = {
   ],
 };
 
-const esc = (s: string) =>
+export const esc = (s: string) =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
-const inline = (s: string) =>
+export const inline = (s: string) =>
   s.split("`").map((part, i) => (i % 2 ? `<span class="ic">${esc(part)}</span>` : esc(part))).join("");
 
 type Highlighter = Awaited<ReturnType<typeof createHighlighter>>;

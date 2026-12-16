@@ -6,7 +6,8 @@
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "render": "tsx src/render.ts",
-    "typecheck": "tsc"
+    "typecheck": "tsc",
+    "reel": "tsx src/reel.ts"
   },
   "keywords": [],
   "author": "",
