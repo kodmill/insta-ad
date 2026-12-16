@@ -1,0 +1,66 @@
+{
+  "date": "2026-12-16",
+  "category": "내 세팅",
+  "format": "reel",
+  "title": "현업 개발자의 Claude Code 세팅 6가지",
+  "slides": [
+    {
+      "kicker": "~/.claude",
+      "heading": "현업 개발자의\nClaude Code 세팅\n6가지",
+      "body": "매일 실제로 쓰는 것만 골랐습니다"
+    },
+    {
+      "heading": "1. 일하는 방식을 규칙으로",
+      "body": "모든 프로젝트에 적용할 규칙은 `~/.claude/CLAUDE.md`에 둡니다. 확인 없이 일을 벌이는 경우가 줄어듭니다.",
+      "file": "~/.claude/CLAUDE.md",
+      "code": "- 계획을 먼저 보여 주고, 확인받은 뒤 실행\n- \"봐줘\", \"어때\"는 읽기 전용으로 처리\n- 머지와 푸시는 직접 지시할 때만"
+    },
+    {
+      "heading": "2. 작업 중에는 잠들지 않게",
+      "body": "프롬프트를 보내면 hook이 `caffeinate`를 켜고, 응답이 끝나면 끕니다. 긴 작업이 잠자기로 끊기지 않습니다.",
+      "file": "~/.claude/hooks",
+      "code": "# UserPromptSubmit: prevent-sleep.sh\ncaffeinate -dis -t 3600 &\n\n# Stop: restore-sleep.sh\nkill \"$(cat \"$PID_FILE\")\""
+    },
+    {
+      "heading": "3. 회고 알림도 hook으로",
+      "body": "SessionStart hook이 넘긴 문장은 Claude의 맥락에도 들어갑니다. 마지막 회고 후 14일이 지나면 세션을 열 때마다 알립니다.",
+      "file": "~/.claude/hooks/retro-nudge.sh",
+      "code": "[ \"$days\" -lt 14 ] && exit 0\n# systemMessage: 나에게 보이는 알림\n# additionalContext: Claude가 읽는 맥락"
+    },
+    {
+      "heading": "4. 바로 하지 말고 /deep",
+      "body": "요청을 전문가 기준으로 다시 세워 보여 주고, 승인하면 시작합니다. 스킬은 `SKILL.md` 파일 하나로 만듭니다.",
+      "code": "claude\n> /deep 응답이 느려진 원인 찾아줘"
+    },
+    {
+      "heading": "5. 조사는 읽기 전용 에이전트에게",
+      "body": "서브에이전트에 Edit와 Write 도구를 주지 않고, 근거를 파일과 줄 번호로 보고하게 합니다.",
+      "file": "~/.claude/agents/readonly-investigator.md",
+      "code": "---\nname: readonly-investigator\ntools: Read, Grep, Glob, Bash\n---\n파일을 바꾸는 명령은 쓰지 않습니다."
+    },
+    {
+      "heading": "6. 세션을 끝낼 땐 /snapshot",
+      "body": "진행 상황과 다음 할 일을 기록해 둡니다. 다음 세션에서는 `/snapshot load`로 이어 갑니다.",
+      "code": "claude\n> /snapshot load"
+    },
+    {
+      "heading": "정리",
+      "body": "`CLAUDE.md`: 공통 작업 규칙\n`UserPromptSubmit`: 잠자기 방지\n`SessionStart`: 회고 알림\n`/deep`: 요청 다시 세우기\n`agents/`: 읽기 전용 조사\n`/snapshot`: 세션 이어 가기\n\n모두 `~/.claude` 아래의 텍스트 파일입니다. 필요한 것만 하나씩 가져가세요."
+    }
+  ],
+  "caption": "Claude Code를 매일 쓰면서 ~/.claude에 쌓아 온 세팅 중 6가지를 골랐습니다.\n\n1. CLAUDE.md: 계획을 먼저 보여 주고 확인받은 뒤 실행하게 합니다\n2. UserPromptSubmit hook: 작업 중에는 Mac이 잠들지 않습니다\n3. SessionStart hook: 회고할 때가 되면 먼저 알려 줍니다\n4. /deep 스킬: 요청을 다시 세운 뒤 승인받고 시작합니다\n5. 읽기 전용 서브에이전트: 조사만 맡기고 근거를 받습니다\n6. /snapshot 명령: 다음 세션에서 그대로 이어 갑니다\n\n모두 텍스트 파일 몇 개로 만들 수 있습니다. 실제로 매일 쓰는 설정입니다.",
+  "hashtags": [
+    "클로드코드",
+    "claudecode",
+    "바이브코딩",
+    "개발자그램",
+    "업무자동화"
+  ],
+  "published": {
+    "permalink": "https://www.instagram.com/reel/Dg9hJpphyWM/",
+    "at": "2026-12-15",
+    "via": "aside-web",
+    "format": "reel",
+    "aiLabel": true
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "date": "2026-12-14",
+  "category": "툴 기능",
+  "format": "carousel",
+  "title": "claude -p로 Claude Code를 스크립트에서 부르기",
+  "slides": [
+    {
+      "heading": "Claude Code를\n스크립트에서 부르기",
+      "body": "헤드리스 모드에서 바로 쓰는 방법 5가지",
+      "kicker": "claude -p"
+    },
+    {
+      "heading": "-p는 한 번 답하고 끝납니다",
+      "body": "대화 화면을 열지 않고 응답만 출력한 뒤 종료합니다.\n그래서 셸 스크립트와 CI에 그대로 넣을 수 있습니다.",
+      "code": "claude -p \"이 프로젝트의 테스트 실행 방법을 알려줘\""
+    },
+    {
+      "heading": "파이프로 입력을 넘깁니다",
+      "body": "표준 입력으로 받은 내용이 프롬프트와 함께 전달됩니다.\n로그나 diff를 그대로 넘기면 됩니다.",
+      "code": "cat error.log \\\n  | claude -p \"원인을 한 줄로 요약해줘\""
+    },
+    {
+      "heading": "결과를 JSON으로 받습니다",
+      "body": "`--output-format json`을 붙이면 응답(`result`), 비용(`total_cost_usd`), 세션 ID가 담긴 JSON 하나를 출력합니다.",
+      "code": "claude -p \"README를 세 줄로 요약해줘\" \\\n  --output-format json | jq -r '.result'"
+    },
+    {
+      "heading": "응답 형태를 스키마로 고정합니다",
+      "body": "`--json-schema`에 JSON Schema를 넘기면 검증을 통과한 값이 `structured_output` 필드에 담깁니다.",
+      "code": "claude -p \"서울의 영문 이름\" \\\n  --output-format json \\\n  --json-schema '{\"type\":\"object\",\n    \"properties\":{\"name\":{\"type\":\"string\"}},\n    \"required\":[\"name\"]}' \\\n  | jq '.structured_output'"
+    },
+    {
+      "heading": "도구 권한을 미리 정합니다",
+      "body": "`--allowedTools`에 적은 도구는 확인 없이 실행합니다. 확인이 필요한 나머지 도구는 -p에서 거부됩니다. 반드시 막을 도구는 `--disallowedTools`로 지정합니다.",
+      "code": "claude -p \"변경 사항을 리뷰해줘\" \\\n  --allowedTools \"Read\" \"Bash(git diff *)\" \\\n  --disallowedTools \"Edit\" \"Write\""
+    },
+    {
+      "heading": "정리",
+      "body": "`-p`: 한 번 답하고 종료\n`cat … |`: 로그와 diff를 입력으로\n`--output-format json`: 결과를 JSON으로\n`--json-schema`: 응답 형태 고정\n`--allowedTools`: 도구 권한 지정\n\n-p 모드는 작업 폴더 신뢰 확인을 건너뜁니다. 신뢰하는 폴더에서만 실행하세요."
+    }
+  ],
+  "caption": "Claude Code는 대화 화면 없이도 쓸 수 있습니다.\nclaude 명령에 -p를 붙이면 셸 스크립트와 CI에서 바로 부를 수 있습니다.\n\n헤드리스 모드에서 자주 쓰는 방법 5가지를 정리했습니다.\n\n1. -p: 한 번 답하고 종료합니다\n2. 파이프: 로그나 diff를 표준 입력으로 넘깁니다\n3. --output-format json: 결과를 JSON으로 받습니다\n4. --json-schema: 응답 형태를 스키마로 고정합니다\n5. --allowedTools, --disallowedTools: 도구 권한을 미리 정합니다\n\n-p 모드는 작업 폴더 신뢰 확인을 건너뜁니다. 신뢰하는 폴더에서만 실행하세요.\n\nClaude Code 2.1에서 직접 실행해 확인했습니다.",
+  "hashtags": [
+    "클로드코드",
+    "claudecode",
+    "바이브코딩",
+    "개발자그램",
+    "업무자동화"
+  ],
+  "published": {
+    "permalink": "https://www.instagram.com/p/Dg8EAjAmMmu/",
+    "at": "2026-12-15",
+    "via": "aside-web",
+    "aiLabel": true
+  }
+}
