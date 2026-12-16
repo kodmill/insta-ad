@@ -23,6 +23,9 @@ await openTab("https://www.instagram.com/");
 await sleep(3000);
 const who = await page.evaluate(() => [...document.querySelectorAll("a img[alt$='님의 프로필 사진']")].map((i) => i.alt)[0] || "");
 if (!who.startsWith("codemill.dev")) throw new Error("wrong account: " + who);
+// "알림 설정" 안내 창이 남아 있으면 이후 dialog 확인이 그 창을 읽습니다
+const later = page.getByRole("button", { name: "나중에 하기" });
+if (await later.count()) await later.first().click();
 await page.getByRole("group", { name: "새로 만들기" }).getByRole("link").first().click();
 await page.locator("input[type=file]").setInputFiles(wd + "/reel.mp4");
 await sleep(6000);
@@ -50,6 +53,7 @@ for (let i = 0; i < LINES.length; i++) {
   if (i < LINES.length - 1) await page.keyboard.press("Shift+Enter");
 }
 await sleep(800);
+if (await later.count()) await later.first().click();
 const sw = dlg.getByRole("switch");
 const n = await sw.count();
 const st = [];
@@ -62,7 +66,7 @@ const after = [];
 for (let i = 0; i < n; i++) after.push(await sw.nth(i).getAttribute("aria-checked"));
 const norm = (s) => s.replace(/\\s+/g, " ").trim();
 const capOk = norm(await box.innerText()) === norm(LINES.join("\\n"));
-const title = await dlg.innerText().then((t) => t.split("\\n")[0]);
+const title = (await dlg.allInnerTexts()).map((t) => t.split("\\n")[0]).join("|");
 console.log("CHECK title=" + title + " caption=" + capOk + " switches=" + JSON.stringify(after));
 if (!capOk || after[0] !== "true" || after[1] === "true" || !title.includes("릴스")) throw new Error("pre-share check failed");
 if (globalThis.DO_SHARE) {
