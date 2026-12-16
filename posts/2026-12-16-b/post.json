@@ -1,0 +1,66 @@
+{
+  "date": "2026-12-16",
+  "category": "내 세팅",
+  "format": "reel",
+  "title": "Claude Code 한국어 번역투 줄이는 세팅 5가지",
+  "slides": [
+    {
+      "kicker": "outputStyle",
+      "heading": "Claude Code\n한국어 번역투\n줄이는 세팅 5가지",
+      "body": "제가 매일 사용하는 설정입니다"
+    },
+    {
+      "heading": "이런 답변을 줄이려고 합니다",
+      "body": "코딩 에이전트는 짧게 답하려다 조사와 어미를 빼곤 합니다. 읽는 사람이 뜻을 다시 짐작해야 합니다.",
+      "code": "기본 답변\n원인 파악 완료. 캐시 미적용 문제.\n\n세팅 후 답변\n원인을 찾았습니다. 캐시가\n적용되지 않아서 생긴 문제입니다.",
+      "file": "예시.md"
+    },
+    {
+      "heading": "1. 출력 스타일을 바꿉니다",
+      "body": "출력 스타일은 시스템 프롬프트에 들어갑니다. 그래서 답변을 쓰기 전부터 문장 규칙이 적용됩니다. 저는 fluent-korean 플러그인을 사용합니다.",
+      "code": "claude\n> /plugin marketplace add\n    snflkd/fluent-korean\n> /plugin install\n    fluent-korean@fluent-korean"
+    },
+    {
+      "heading": "2. 피할 문체는 CLAUDE.md에",
+      "body": "번역투, 공문서투, AI투를 적어 두고 무엇으로 고칠지도 함께 적습니다.",
+      "file": "~/.claude/CLAUDE.md",
+      "code": "- 한국어 글은 합니다체로 일관되게\n- \"확인 가능합니다\"\n  → \"확인할 수 있습니다\"\n- 문장마다 굵게 강조하지 않기"
+    },
+    {
+      "heading": "3. 엠대시(—)는 쓰지 않게",
+      "body": "엠대시는 앞뒤 문장의 관계를 흐립니다. 가운뎃점도 표 머리글 같은 짧은 라벨에서만 사용합니다.",
+      "file": "~/.claude/CLAUDE.md",
+      "code": "- No em dash (—); use a hyphen (-)\n- 가운뎃점(·)은 압축된 라벨에서만,\n  그 외 나열은 쉼표(,)를 쓴다"
+    },
+    {
+      "heading": "4. 보여 줄 글은 윤문 한 번 더",
+      "body": "문서나 블로그 글처럼 남이 읽을 글은 보여 주기 전에 humanize-korean 스킬을 돌립니다. 내용은 두고 문체만 고칩니다.",
+      "code": "claude\n> /plugin marketplace add\n    epoko77-ai/im-not-ai\n> /plugin install\n    humanize-korean@im-not-ai"
+    },
+    {
+      "heading": "5. 규칙이 부딪히면 우선순위로",
+      "body": "출력 스타일은 성분을 빼지 말라고 하고, CLAUDE.md는 군더더기를 빼라고 합니다. 둘이 다를 때 따를 쪽을 한 줄로 정해 둡니다.",
+      "file": "~/.claude/CLAUDE.md",
+      "code": "- Output-style precedence: when the\n  output style and the Korean rules\n  disagree, the output style wins."
+    },
+    {
+      "heading": "정리",
+      "body": "`outputStyle`: 쓰기 전에 규칙 적용\n`CLAUDE.md`: 피할 문체와 고칠 방향\n`No em dash`: 하이픈과 쉼표로\n`humanize-korean`: 보여 주기 전 윤문\n`precedence`: 규칙 충돌 정리\n\n두 플러그인 모두 GitHub에 공개되어 있습니다."
+    }
+  ],
+  "caption": "Claude Code가 한국어로 답할 때 조사를 빼거나 명사로 문장을 끝내는 일이 잦았습니다. 그래서 지금 사용하는 세팅 5가지를 정리했습니다.\n\n1. 출력 스타일: fluent-korean으로 답변을 쓰기 전부터 문장 규칙을 적용합니다\n2. CLAUDE.md: 번역투, 공문서투, AI투를 고칠 방향과 함께 적어 둡니다\n3. 문장 부호: 엠대시(—) 대신 하이픈과 쉼표를 사용합니다\n4. humanize-korean: 남이 읽을 글은 한 번 더 윤문합니다\n5. 우선순위: 규칙끼리 부딪힐 때 따를 쪽을 정해 둡니다\n\n플러그인 출처\nfluent-korean: github.com/snflkd/fluent-korean\nhumanize-korean: github.com/epoko77-ai/im-not-ai",
+  "hashtags": [
+    "클로드코드",
+    "claudecode",
+    "바이브코딩",
+    "개발자그램",
+    "AI활용"
+  ],
+  "published": {
+    "permalink": "https://www.instagram.com/reel/DhAJ1Ucgil5/",
+    "at": "2026-12-16",
+    "via": "aside-web",
+    "format": "reel",
+    "aiLabel": true
+  }
+}
