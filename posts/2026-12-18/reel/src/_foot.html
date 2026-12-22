@@ -1,0 +1,8 @@
+<script>
+for (const el of document.querySelectorAll(".typed")) {
+  const t0 = +el.dataset.t;
+  el.innerHTML = Array.from(el.textContent).map((c, k) => `<i style="animation-delay:${(t0 + k * 0.06).toFixed(2)}s">${c === " " ? "&nbsp;" : c}</i>`).join("");
+}
+window.seek = (ms) => { for (const a of document.getAnimations()) a.currentTime = ms; window.onSeek?.(ms); };
+</script>
+</body></html>

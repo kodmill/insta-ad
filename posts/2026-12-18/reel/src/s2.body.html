@@ -1,0 +1,35 @@
+<!--EXTRA
+.cap { position: absolute; left: 70px; right: 70px; top: 1530px; text-align: center; }
+.cap .st { display: none; }
+.cap .st.on { display: block; }
+.cap h2 { margin: 0; font-size: 60px; line-height: 1.25; font-weight: 800; letter-spacing: -1px; }
+.cap h2 em { font-style: normal; color: var(--amber); }
+.cap p { margin: 18px 0 0; font-size: 34px; color: var(--muted); }
+.cut { position: absolute; right: 90px; top: 150px; font-size: 26px; color: var(--muted); border: 2px dashed var(--line); border-radius: 999px; padding: 6px 18px; opacity: 0; }
+.cut.on { opacity: 1; }
+EXTRA-->
+<script src="file:///Users/ldy/Projects/insta-ad/posts/2026-12-18/reel/src/frames.js"></script>
+<div class="pill real up" style="animation-delay:.1s">실제 녹화 · Claude Code 2.1.352</div>
+<div class="cut" id="cut">승인 대기 시간은 잘라 냈습니다</div>
+<div class="term up" style="left:50px;right:50px;top:230px;animation-delay:.2s">
+  <div class="bar"><i></i><i></i><i></i><span>테스트 5개 중 4개가 실패하는 샘플 레포</span></div>
+  <div class="scr" id="scr"></div>
+</div>
+<div class="cap">
+  <div class="st" data-a="0" data-b="4.4"><h2>완료 조건을 적고<br><em>/goal로 실행합니다</em></h2><p>확인 방법, 지킬 제약, 턴 상한까지 한 줄에</p></div>
+  <div class="st" data-a="4.4" data-b="16.9"><h2>조건이 맞을 때까지<br><em>◎ /goal active</em></h2><p>코드를 고치고, 테스트를 돌려 결과를 보여 줍니다</p></div>
+  <div class="st" data-a="16.9" data-b="99"><h2>조건을 확인하고<br><em>스스로 끝냅니다</em></h2><p>37초, 테스트 5개 모두 통과</p></div>
+</div>
+<script>
+const T0 = 0.6, ROW0 = 10, ROWS = 30, SHOW = 20.3;
+const scr = document.getElementById("scr"), cut = document.getElementById("cut");
+let last = null;
+window.onSeek = (ms) => {
+  const t = ms / 1000 - T0;
+  let f = FR.seq[0].f;
+  for (const s of FR.seq) { if (s.v <= t) f = s.f; else break; }
+  if (f !== last) { scr.innerHTML = FR.lines[f].slice(ROW0, ROW0 + ROWS).map((l) => `<div>${l || " "}</div>`).join(""); last = f; }
+  for (const el of document.querySelectorAll(".st")) el.classList.toggle("on", t >= +el.dataset.a && t < +el.dataset.b);
+  cut.classList.toggle("on", t >= 10.8 && t < 13.5);
+};
+</script>

@@ -1,0 +1,13 @@
+<!--EXTRA
+.hl { background: rgba(224,149,43,.16); }
+EXTRA-->
+<script src="file:///Users/ldy/Projects/insta-ad/posts/2026-12-18/reel/src/frames.js"></script>
+<div class="pill real up" style="animation-delay:.1s">실제 출력 · Ctrl+O</div>
+<div class="term up" style="left:50px;right:50px;top:230px;animation-delay:.2s">
+  <div class="bar"><i></i><i></i><i></i><span>판정 이유</span></div>
+  <div class="scr" id="scr"></div>
+</div>
+<div class="sub up" style="top:1000px;animation-delay:1.2s"><h2>왜 끝났는지<br><em>판정 이유도 남습니다</em></h2><p><code>exit=0</code>과 <code># pass 5</code>를 근거로 들었습니다</p></div>
+<script>
+document.getElementById("scr").innerHTML = FR.lines.reason.slice(21, 35).map((l, i) => `<div class="${i >= 3 && i <= 9 ? "hl" : ""}">${l || " "}</div>`).join("");
+</script>

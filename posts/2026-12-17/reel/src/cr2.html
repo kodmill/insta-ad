@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<base href="file:///Users/ldy/Projects/insta-ad/templates/">
+<link rel="stylesheet" href="base.css">
+<style>
+:root { --red: #E5484D; --green: #46A758; --line: #3A3F46; --panel: #262A30; }
+body { width: 1080px; height: 1920px; position: relative; overflow: hidden;
+  background: radial-gradient(1200px 900px at 50% 30%, #23272D 0%, var(--ink) 70%); }
+* { animation-play-state: paused !important; animation-fill-mode: both; }
+.up { animation: up .5s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes up { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: none; } }
+.fade { animation: fade .4s ease both; }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+.pop { animation: pop .4s cubic-bezier(.2,1.5,.4,1) both; }
+@keyframes pop { from { opacity: 0; transform: scale(.6); } to { opacity: 1; transform: none; } }
+.typed i { font-style: normal; opacity: 0; animation: show 0s step-end both; }
+@keyframes show { to { opacity: 1; } }
+.pill { position: absolute; top: 150px; left: 90px; font-size: 28px; color: var(--muted); border: 2px solid var(--line); border-radius: 999px; padding: 8px 22px; }
+.ctx { position: absolute; left: 90px; right: 90px; top: 250px; text-align: center; }
+.ctx .lead { font-size: 44px; color: var(--cream); line-height: 1.4; }
+.ctx .lead b { color: var(--amber); font-family: var(--mono); font-weight: 600; }
+.ctx .cmd { display: inline-block; margin-top: 22px; padding: 18px 40px; border-radius: 18px; background: var(--panel); border: 2px solid var(--line);
+  font-family: var(--mono); font-size: 64px; color: var(--cream); }
+.ctx .cmd .p { color: var(--muted); }
+.panel { position: absolute; left: 70px; right: 70px; border-radius: 28px; background: rgba(38,42,48,.8); border: 2px solid var(--line); }
+.panel .lbl { position: absolute; left: 36px; top: 30px; display: flex; align-items: center; gap: 18px; }
+.panel .lbl b { font-size: 46px; font-weight: 800; }
+.panel .lbl span { font-size: 30px; padding: 6px 18px; border-radius: 999px; background: #33383F; color: var(--muted); }
+.panel.after .lbl span { background: var(--amber); color: var(--ink); font-weight: 700; }
+.res { position: absolute; left: 0; right: 0; bottom: 26px; text-align: center; font-size: 36px; font-weight: 700; }
+.sub { position: absolute; left: 70px; right: 70px; top: 1540px; text-align: center; }
+.sub h2 { margin: 0; font-size: 68px; line-height: 1.25; font-weight: 800; letter-spacing: -1.5px; }
+.sub h2 em { font-style: normal; color: var(--amber); }
+.sub p { margin: 24px 0 0; font-size: 36px; color: var(--muted); line-height: 1.5; }
+.sub p code { font-family: var(--mono); color: var(--cream); background: var(--panel); padding: 2px 12px; border-radius: 8px; }
+.list { position: absolute; left: 40px; right: 40px; top: 118px; }
+.it { height: 56px; display: flex; align-items: center; gap: 18px; font-size: 34px; color: var(--cream); overflow: hidden; }
+.it .dot { width: 18px; height: 18px; border-radius: 50%; flex: none; }
+.it .tag { margin-left: auto; font-size: 26px; padding: 4px 14px; border-radius: 999px; }
+.it.bug .dot { background: var(--red); } .it.bug .tag { background: rgba(229,72,77,.2); color: #FF8A8E; }
+.it.minor .dot { background: #6B7079; } .it.minor .tag { background: #33383F; color: var(--muted); }
+.collapse { animation: collapse .45s ease-in both; }
+@keyframes collapse { from { height: 56px; opacity: 1; } to { height: 0; opacity: 0; } }
+.hidden-line { height: 56px; display: flex; align-items: center; justify-content: center; gap: 14px; font-size: 32px; color: var(--muted); border: 2px dashed var(--line); border-radius: 12px; margin-top: 8px; }
+.count { position: absolute; right: 36px; top: 30px; font-size: 38px; font-weight: 800; }
+@keyframes shrink { from { height: 440px; } to { height: 320px; } }
+.flag { display: inline-block; margin-top: 18px; font-family: var(--mono); font-size: 34px; padding: 10px 22px; border-radius: 12px; background: var(--amber); color: var(--ink); font-weight: 700; }
+</style></head><body>
+<div class="pill up" style="animation-delay:.1s">설명 그림 · Claude Code v2.1.348</div>
+<div class="ctx">
+  <div class="lead up" style="animation-delay:.2s">같은 코드에 이 명령을 실행하면</div>
+  <div class="cmd up" style="animation-delay:.4s"><span class="p">&gt; </span><span class="typed" data-t="0.7">/code-review</span></div>
+</div>
+
+<div class="panel up" style="top:560px;height:440px;animation-delay:1.7s">
+  <div class="lbl"><b>전</b><span>v2.1.347까지</span></div>
+  <div class="count fade" style="animation-delay:2.9s">지적 5건</div>
+  <div class="list">
+    <div class="it bug up" style="animation-delay:2.0s"><i class="dot"></i>null 확인 누락<span class="tag">버그</span></div>
+    <div class="it bug up" style="animation-delay:2.15s"><i class="dot"></i>예외를 그냥 삼킴<span class="tag">버그</span></div>
+    <div class="it minor up" style="animation-delay:2.3s"><i class="dot"></i>변수 이름이 모호함<span class="tag">사소함</span></div>
+    <div class="it minor up" style="animation-delay:2.45s"><i class="dot"></i>주석 오타<span class="tag">사소함</span></div>
+    <div class="it minor up" style="animation-delay:2.6s"><i class="dot"></i>원래 있던 버그<span class="tag">기존 코드</span></div>
+  </div>
+</div>
+
+<div class="panel after" style="top:1040px;height:440px;animation:up .5s cubic-bezier(.2,.8,.2,1) 3.9s both, shrink .4s ease 5.6s both">
+  <div class="lbl"><b>후</b><span>v2.1.348부터</span></div>
+  <div class="count fade" style="color:var(--amber);animation-delay:6.0s">지적 2건</div>
+  <div class="list">
+    <div class="it bug"><i class="dot"></i>null 확인 누락<span class="tag">버그</span></div>
+    <div class="it bug"><i class="dot"></i>예외를 그냥 삼킴<span class="tag">버그</span></div>
+    <div class="it minor collapse" style="animation-delay:5.0s"><i class="dot"></i>변수 이름이 모호함<span class="tag">사소함</span></div>
+    <div class="it minor collapse" style="animation-delay:5.15s"><i class="dot"></i>주석 오타<span class="tag">사소함</span></div>
+    <div class="it minor collapse" style="animation-delay:5.3s"><i class="dot"></i>원래 있던 버그<span class="tag">기존 코드</span></div>
+    <div class="hidden-line fade" style="animation-delay:5.7s">사소한 지적, 원래 있던 버그 3건은 숨김</div>
+  </div>
+</div>
+
+<div class="sub up" style="top:1400px;animation-delay:7.2s"><h2 style="font-size:60px">/code-review가 이제<br><em>이번 변경의 버그만</em> 보여 줍니다</h2>
+<p>숨긴 지적까지 보려면 플래그를 붙이세요<br><span class="flag">--include-nits</span> <span style="font-size:30px">사소한 지적</span>&nbsp;&nbsp;<span class="flag">--include-pre-existing</span> <span style="font-size:30px">원래 있던 버그</span></p>
+<p style="font-size:28px;margin-top:18px">Opus 5.5, Fable에서 effort를 max보다 낮게 둔 경우</p></div>
+<script>
+for (const el of document.querySelectorAll(".typed")) {
+  const t0 = +el.dataset.t;
+  el.innerHTML = Array.from(el.textContent).map((c, k) => `<i style="animation-delay:${(t0 + k * 0.06).toFixed(2)}s">${c === " " ? "&nbsp;" : c}</i>`).join("");
+}
+window.seek = (ms) => { for (const a of document.getAnimations()) a.currentTime = ms; };
+</script>
+</body></html>

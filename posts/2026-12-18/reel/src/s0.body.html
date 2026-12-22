@@ -1,0 +1,23 @@
+<!--EXTRA
+.big { position: absolute; left: 140px; right: 140px; top: 330px; height: 300px; border-radius: 32px; background: #15171A; border: 2px solid var(--line); display: flex; align-items: center; justify-content: center; gap: 24px; font-family: var(--mono); font-size: 150px; color: var(--amber); }
+.big .p { color: var(--muted); font-size: 110px; }
+.big .cur { width: 18px; height: 130px; background: var(--amber); animation: blink 1s steps(1) infinite both; }
+@keyframes blink { 50% { opacity: 0; } }
+.score { position: absolute; left: 90px; right: 90px; top: 700px; display: flex; align-items: center; justify-content: center; gap: 30px; }
+.score .b { padding: 22px 34px; border-radius: 18px; font-size: 44px; font-weight: 800; }
+.score .bad { border: 3px solid var(--red); color: #FF8A8E; }
+.score .good { background: var(--green); color: var(--ink); }
+.score .ar { font-size: 60px; color: var(--muted); }
+.note { position: absolute; left: 0; right: 0; top: 830px; text-align: center; font-size: 30px; color: var(--green); }
+.cover { position: absolute; left: 60px; right: 60px; top: 1010px; text-align: center; }
+.cover h1 { font-size: 92px; line-height: 1.2; letter-spacing: -2px; }
+.cover h1 em { font-style: normal; color: var(--amber); }
+.cover p { margin: 34px 0 0; font-size: 42px; color: var(--muted); }
+EXTRA-->
+<div class="pill up" style="animation-delay:.1s">Claude Code 팁 · 2.1.352</div>
+<div class="big up" style="animation-delay:.2s"><span class="p">&gt;</span>/goal<span class="cur"></span></div>
+<div class="score">
+  <div class="b bad pop" style="animation-delay:.9s">npm test ✗ 4개 실패</div><div class="ar fade" style="animation-delay:1.3s">→</div><div class="b good pop" style="animation-delay:1.7s">✓ 5개 통과</div>
+</div>
+<div class="note fade" style="animation-delay:2.0s">실제 실행 결과 · 37초</div>
+<div class="cover up" style="animation-delay:.5s"><h1>테스트가 통과할 때까지<br><em>알아서 이어 가게</em><br>하는 명령</h1><p>"계속해"를 다시 칠 필요가 없습니다</p></div>

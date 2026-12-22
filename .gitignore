@@ -6,3 +6,4 @@ settings.local.json
 posts/*/html/
 .work/
 posts/*/reel/reel.html
+.venv-*/

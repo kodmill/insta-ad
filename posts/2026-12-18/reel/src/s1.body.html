@@ -1,0 +1,22 @@
+<!--EXTRA
+.bx { position: absolute; border-radius: 24px; background: #2F343B; border: 2px solid var(--line); display: flex; align-items: center; gap: 22px; padding: 0 34px; font-size: 42px; font-weight: 700; }
+.bx small { display: block; font-size: 28px; font-weight: 400; color: var(--muted); margin-top: 6px; }
+.bx .ic { width: 76px; height: 76px; border-radius: 20px; display: grid; place-items: center; font-family: var(--mono); font-size: 36px; flex: none; }
+.vline { position: absolute; width: 8px; border-radius: 4px; background: var(--muted); transform-origin: top; animation: vg .4s ease-out both; }
+@keyframes vg { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+.vline::after { content: ""; position: absolute; left: -11px; bottom: -6px; border-top: 22px solid var(--muted); border-left: 15px solid transparent; border-right: 15px solid transparent; }
+.tag { position: absolute; padding: 10px 22px; border-radius: 999px; font-size: 32px; font-weight: 800; }
+.loop { position: absolute; border: 8px solid var(--red); border-right: 0; border-radius: 60px 0 0 60px; }
+.loop::after { content: ""; position: absolute; right: -8px; top: -19px; border-left: 26px solid var(--red); border-top: 15px solid transparent; border-bottom: 15px solid transparent; }
+EXTRA-->
+<div class="pill up" style="animation-delay:.1s">설명 그림 · 공식 문서 기준</div>
+<div class="ctx" style="top:230px"><div class="lead up" style="animation-delay:.2s;color:var(--cream);font-size:44px;line-height:1.4">Claude가 한 턴을 마치고 멈추면</div></div>
+<div class="bx up" style="left:250px;right:150px;top:370px;height:150px;animation-delay:.6s"><div class="ic" style="background:#3A2E1C;color:var(--amber)">&gt;_</div><div>Claude가 작업<small>코드 수정, 테스트 실행</small></div></div>
+<div class="vline" style="left:536px;top:530px;height:110px;animation-delay:1.6s"></div>
+<div class="bx up" style="left:250px;right:150px;top:660px;height:150px;animation-delay:2.0s;border-color:var(--amber)"><div class="ic" style="background:var(--amber);color:var(--ink)">?</div><div>작은 모델이 조건 확인<small>대화에 찍힌 결과만 봅니다</small></div></div>
+<div class="vline" style="left:536px;top:820px;height:110px;animation-delay:3.4s"></div>
+<div class="bx pop" style="left:250px;right:150px;top:950px;height:150px;animation-delay:5.2s;border-color:var(--green);background:#20362A"><div class="ic" style="background:var(--green);color:var(--ink)">✔</div><div>충족하면 끝<small>Goal achieved 기록</small></div></div>
+<div class="loop fade" style="left:150px;top:445px;width:100px;height:290px;animation-delay:3.6s"></div>
+<div class="tag pop" style="left:70px;top:560px;background:var(--red);color:var(--cream);animation-delay:3.9s">아직</div>
+<div class="tag fade" style="left:70px;top:350px;color:#FF8A8E;font-size:28px;font-weight:600;animation-delay:4.3s">다음 턴 자동 시작</div>
+<div class="sub up" style="top:1290px;animation-delay:6.0s"><h2>멈출 때마다<br><em>다른 모델이 확인합니다</em></h2><p>조건을 만족하지 않으면 다음 턴을 이어 갑니다</p></div>

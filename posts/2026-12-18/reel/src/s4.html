@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<base href="file:///Users/ldy/Projects/insta-ad/templates/">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="file:///Users/ldy/Projects/insta-ad/posts/2026-12-18/reel/src/common.css">
+<style>
+.cond { position: absolute; left: 70px; right: 70px; border-radius: 22px; padding: 26px 32px; background: #2F343B; border: 2px solid var(--line); }
+.cond .k { font-size: 30px; font-weight: 800; margin-bottom: 10px; }
+.cond .v { font-size: 46px; font-weight: 700; }
+.cond.c1 { border-color: var(--green); } .cond.c1 .k { color: var(--green); }
+.cond.c2 { border-color: var(--amber); } .cond.c2 .k { color: var(--amber); }
+.cond.c3 { border-color: #5B8DEF; } .cond.c3 .k { color: #82AAFF; }
+.warn { position: absolute; left: 70px; right: 70px; top: 1050px; border-radius: 22px; padding: 26px 32px; border: 3px dashed var(--red); font-size: 36px; line-height: 1.5; }
+.warn b { color: #FF8A8E; }
+</style></head><body>
+
+<div class="pill up" style="animation-delay:.1s">조건 쓰는 법 · 공식 문서 기준</div>
+<div class="ctx" style="top:230px"><div class="lead up" style="animation-delay:.2s;color:var(--cream);font-size:44px">방금 사용한 조건을 나눠 보면</div></div>
+<div class="cond c1 up" style="top:350px;animation-delay:.8s"><div class="k">끝 상태와 확인 방법</div><div class="v">npm test가 exit 0으로 끝나고</div></div>
+<div class="cond c2 up" style="top:580px;animation-delay:2.4s"><div class="k">지켜야 할 제약</div><div class="v">test 폴더는 수정하지 않음</div></div>
+<div class="cond c3 up" style="top:810px;animation-delay:4.0s"><div class="k">상한</div><div class="v">10턴이 넘으면 멈춤</div></div>
+<div class="warn up" style="animation-delay:5.6s"><b>판정 모델은 명령을 직접 실행하지 않습니다.</b><br>대화에 찍힌 출력으로만 판단합니다.</div>
+<div class="sub up" style="top:1380px;animation-delay:7.0s"><h2>조건은<br><em>출력으로 보여 줄 수 있게</em></h2><p>"잘 동작하게"는 판정할 근거가 없습니다</p></div>
+<script>
+for (const el of document.querySelectorAll(".typed")) {
+  const t0 = +el.dataset.t;
+  el.innerHTML = Array.from(el.textContent).map((c, k) => `<i style="animation-delay:${(t0 + k * 0.06).toFixed(2)}s">${c === " " ? "&nbsp;" : c}</i>`).join("");
+}
+window.seek = (ms) => { for (const a of document.getAnimations()) a.currentTime = ms; window.onSeek?.(ms); };
+</script>
+</body></html>
