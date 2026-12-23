@@ -1,0 +1,7 @@
+.pn { position: absolute; left: 70px; border-radius: 28px; background: rgba(38,42,48,.8); border: 2px solid var(--line); }
+.pn .pt { position: absolute; left: 40px; right: 40px; top: 28px; font-size: 40px; font-weight: 700; display: flex; justify-content: space-between; align-items: baseline; }
+.pn .pt small { font-size: 28px; font-weight: 400; color: var(--muted); }
+.pb { position: absolute; bottom: 70px; width: 130px; border-radius: 12px 12px 0 0; transform-origin: bottom; animation: rise .45s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes rise { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+.pv { position: absolute; width: 172px; text-align: center; font-size: 38px; font-weight: 800; }
+.pl { position: absolute; width: 172px; bottom: 18px; text-align: center; font-family: var(--mono); font-size: 34px; }

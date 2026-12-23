@@ -1,0 +1,57 @@
+{
+  "date": "2026-12-23",
+  "category": "클로드 소식",
+  "format": "reel",
+  "title": "Opus 5.6 출시: max로 올려도 점수는 그대로, 비용만 9배",
+  "slides": [
+    {
+      "kicker": "이번 주 Claude Code 업데이트",
+      "heading": "Opus 5.6\nmax로 올려도 점수는 그대로\n비용만 9배",
+      "body": "FrontierCode 2.0: medium 56.0% $1.35, max 56.0% $12.68"
+    },
+    {
+      "heading": "이번 주 새 모델\nOpus 5.6, Sonnet 5.6",
+      "body": "대부분의 플랜에서 기본 모델, 토큰당 가격은 그대로 (Opus $4/$20, Sonnet $2/$10)"
+    },
+    {
+      "heading": "Opus 5.6은 점수가 비슷하고\n비용만 크게 오릅니다",
+      "body": "low부터 max까지 56.2, 56.0, 55.7, 57.6, 56.0%"
+    },
+    {
+      "heading": "5.6의 low가\n5.5의 max보다 높습니다",
+      "body": "Opus 5.5는 14.8, 31.4, 36.3, 44.7, 47.3%"
+    },
+    {
+      "heading": "Sonnet 5.6은\nxhigh까지 올릴 만합니다",
+      "body": "42.1, 46.6, 49.5, 52.1, 52.0%"
+    },
+    {
+      "heading": "medium에서 시작하고\n필요할 때만 올리세요",
+      "body": "공식 문서의 단계별 용도"
+    },
+    {
+      "heading": "연말 혜택도\n날짜를 챙기세요",
+      "body": "한도 최대 2배 1월 4일 오전 9시까지, 무료 초기화 1회 12월 25일 오후 4시 59분까지"
+    },
+    {
+      "heading": "저장한 effort는\n넘어오지 않습니다",
+      "body": "/effort로 확인"
+    }
+  ],
+  "caption": "이번 주 Claude Code에 Opus 5.6이 나왔습니다. 그런데 effort를 medium에서 max로 올려도 코딩 점수는 그대로였고, 작업당 비용만 약 9배가 됐습니다. Anthropic이 공개한 수치로 다섯 단계를 모두 비교했습니다.\n\n이번 주에 바뀐 점\n- Opus 5.6과 Sonnet 5.6이 나왔고, Claude Code 2.1.354부터 대부분의 플랜에서 기본 모델입니다\n- 토큰당 가격은 5.5와 같습니다\n- Enterprise 플랜은 관리자가 켜야 사용할 수 있습니다\n\nFrontierCode 2.0 점수와 작업당 비용\n\nOpus 5.6\n- low 56.2%, $1.28\n- medium 56.0%, $1.35\n- high 55.7%, $1.82\n- xhigh 57.6%, $3.12\n- max 56.0%, $12.68\n\nSonnet 5.6\n- low 42.1%, $0.48\n- medium 46.6%, $0.59\n- high 49.5%, $0.96\n- xhigh 52.1%, $1.61\n- max 52.0%, $3.79\n\nOpus 5.5는 low 14.8%에서 max 47.3%까지 올릴수록 점수가 올랐습니다. 이 평가에서는 5.6의 low가 5.5의 max보다 높습니다.\n\n그럼 max는 필요 없을까요\n그렇지는 않습니다. 종합 지능 평가(AA Intelligence Index v5.1)에서 Opus 5.6은 medium 59점, max 65점이었습니다. 작업에 따라 차이가 있으니 직접 비교해 보는 것이 가장 정확합니다.\n\n공식 문서가 안내하는 용도\n- low: 간단한 수정, 빠른 초안\n- medium: 평소 개발 (기본값)\n- high: 버그 수정처럼 검증이 중요한 작업\n- xhigh: 30분 넘게 이어지는 긴 작업\n- max: 아주 어려운 문제\n\n업데이트했다면 확인하세요\nOpus 5.5에 저장한 effort는 5.6으로 넘어오지 않습니다. 저도 5.5에는 high로 저장해 뒀는데 5.6은 medium으로 시작했습니다. /effort로 확인하고 바꿀 수 있습니다.\n\n연말 혜택 (한국 시간, 대상 유료 플랜)\n- 사용 한도 최대 2배: 1월 4일 오전 9시까지\n- 무료 한도 초기화 1회: 받으셨다면 12월 25일 오후 4시 59분까지 사용\n12월 22일 오전 3시 전에 만든 계정이 대상이고, 플랜에 따라 다를 수 있습니다.\n\n점수와 비용은 제가 측정한 값이 아니라 Anthropic 발표 수치입니다. effort 값은 Claude Code 2.1.355에서 확인했습니다. 목소리는 AI 음성(MeloTTS)입니다.\n\n출처: anthropic.com/claude-opus-5-6-and-sonnet-5-6, code.claude.com/docs/en/model-config, platform.claude.com/docs/en/build-with-claude/effort",
+  "hashtags": [
+    "클로드코드",
+    "claudecode",
+    "바이브코딩",
+    "개발자그램",
+    "AI활용"
+  ],
+  "video_source": "reel/src: 장면 s0, s8, s1, s2, s3, s5, s7, s6 순서(막대 패널은 bars.js). 내레이션은 MeloTTS(melo_kr.py, speed 1.35), voice.py로 타임라인 생성, render.mjs video timeline <장면>으로 나눠 렌더링한 뒤 voice.wav와 합침",
+  "published": {
+    "permalink": "https://www.instagram.com/reel/DhR1AzzhvrK/",
+    "at": "2026-12-23",
+    "via": "aside-web",
+    "format": "reel",
+    "aiLabel": true
+  }
+}

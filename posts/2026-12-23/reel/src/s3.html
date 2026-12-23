@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<base href="file:///Users/ldy/Projects/insta-ad/templates/">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="file:///Users/ldy/Projects/insta-ad/posts/2026-12-23/reel/src/common.css">
+<style></style></head><body>
+<link rel="stylesheet" href="file:///Users/ldy/Projects/insta-ad/posts/2026-12-23/reel/src/bars.css"><script src="file:///Users/ldy/Projects/insta-ad/posts/2026-12-23/reel/src/bars.js"></script>
+<div class="pill doc" >Anthropic 발표 수치</div>
+<div class="sub up" style="top:1210px;animation-delay:.3s"><h2>Sonnet 5.6은<br><em>xhigh까지 올릴 만합니다</em></h2></div>
+<script>
+panel({ top: 230, h: 450, title: "Sonnet 5.6 코딩 점수", note: "FrontierCode 2.0", vals: [42.1, 46.6, 49.5, 52.1, 52.0], max: 57.6, fmt: (v) => v.toFixed(1) + "%", hot: [3], t0: 0.6, step: 0.4 });
+panel({ top: 710, h: 450, title: "작업당 비용", note: "달러", vals: [0.48, 0.59, 0.96, 1.61, 3.79], max: 3.79, fmt: (v) => "$" + v.toFixed(2), hot: [3], t0: 3.0, step: 0.3 });
+</script>
+<script>
+for (const el of document.querySelectorAll(".typed")) {
+  const t0 = +el.dataset.t;
+  el.innerHTML = Array.from(el.textContent).map((c, k) => `<i style="animation-delay:${(t0 + k * 0.06).toFixed(2)}s">${c === " " ? "&nbsp;" : c}</i>`).join("");
+}
+window.seek = (ms) => { for (const a of document.getAnimations()) a.currentTime = ms; window.onSeek?.(ms); };
+</script>
+</body></html>

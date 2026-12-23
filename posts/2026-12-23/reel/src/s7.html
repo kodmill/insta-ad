@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<base href="file:///Users/ldy/Projects/insta-ad/templates/">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="file:///Users/ldy/Projects/insta-ad/posts/2026-12-23/reel/src/common.css">
+<style>
+.ev { position: absolute; left: 70px; right: 70px; height: 400px; border-radius: 28px; background: rgba(38,42,48,.8); border: 2px solid var(--line); display: flex; align-items: center; gap: 48px; padding: 0 48px; }
+.cal { width: 270px; height: 290px; border-radius: 24px; overflow: hidden; background: var(--cream); color: var(--ink); text-align: center; flex: none; }
+.cal .m { height: 78px; background: var(--amber); font-size: 40px; font-weight: 800; display: grid; place-items: center; }
+.cal .d { font-size: 124px; font-weight: 800; line-height: 1; margin-top: 18px; }
+.cal .h { font-size: 34px; font-weight: 700; margin-top: 10px; }
+.ev .k { font-size: 38px; color: var(--muted); }
+.ev .v { font-size: 72px; font-weight: 800; line-height: 1.25; margin-top: 10px; color: var(--amber); }
+.ev .n { font-size: 34px; margin-top: 14px; color: var(--muted); }
+</style></head><body>
+
+<div class="pill doc">Anthropic 발표 · 한국 시간</div>
+<div class="ev up" style="top:240px;animation-delay:.4s"><div class="cal"><div class="m">1월</div><div class="d">4</div><div class="h">오전 9:00까지</div></div><div><div class="k">사용 한도</div><div class="v">최대 2배</div><div class="n">대상 유료 플랜에 자동 적용</div></div></div>
+<div class="ev up" style="top:670px;animation-delay:2.2s"><div class="cal"><div class="m">12월</div><div class="d">25</div><div class="h">오후 4:59까지</div></div><div><div class="k">무료 한도 초기화</div><div class="v">1회</div><div class="n">받으셨다면 기한 안에 사용</div></div></div>
+<div class="sub up" style="top:1140px;animation-delay:.2s"><h2>연말 혜택도<br><em>날짜를 챙기세요</em></h2></div>
+<div class="sub fade" style="top:1350px;animation-delay:2.7s"><p style="margin:0;font-size:32px">12월 22일 오전 3시 전에 만든 계정이 대상입니다<br>플랜에 따라 다를 수 있습니다</p></div>
+<script>
+for (const el of document.querySelectorAll(".typed")) {
+  const t0 = +el.dataset.t;
+  el.innerHTML = Array.from(el.textContent).map((c, k) => `<i style="animation-delay:${(t0 + k * 0.06).toFixed(2)}s">${c === " " ? "&nbsp;" : c}</i>`).join("");
+}
+window.seek = (ms) => { for (const a of document.getAnimations()) a.currentTime = ms; window.onSeek?.(ms); };
+</script>
+</body></html>

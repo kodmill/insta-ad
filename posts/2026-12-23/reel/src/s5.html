@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<base href="file:///Users/ldy/Projects/insta-ad/templates/">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="file:///Users/ldy/Projects/insta-ad/posts/2026-12-23/reel/src/common.css">
+<style>
+.lvr { position: absolute; left: 70px; right: 70px; height: 172px; border-radius: 24px; background: rgba(38,42,48,.8); border: 2px solid var(--line); display: flex; align-items: center; padding: 0 40px; }
+.lvr .k { width: 230px; flex: none; font-family: var(--mono); font-size: 50px; font-weight: 700; color: var(--amber); }
+.lvr .v { font-size: 42px; font-weight: 700; }
+.lvr .d { margin-left: auto; padding: 8px 22px; border-radius: 999px; background: var(--amber); color: var(--ink); font-size: 30px; font-weight: 800; }
+.lvr.on { border-color: var(--amber); }
+</style></head><body>
+
+<div class="pill doc">공식 문서 기준</div>
+<div class="lvr up" style="top:230px;animation-delay:0.2s"><div class="k">low</div><div class="v">간단한 수정, 빠른 초안</div></div>
+<div class="lvr on up" style="top:422px;animation-delay:0.4s"><div class="k">medium</div><div class="v">평소 개발</div><div class=d>기본값</div></div>
+<div class="lvr up" style="top:614px;animation-delay:2.2s"><div class="k">high</div><div class="v">버그 수정, 검증이 중요한 작업</div></div>
+<div class="lvr up" style="top:806px;animation-delay:2.6s"><div class="k">xhigh</div><div class="v">30분 넘게 이어지는 긴 작업</div></div>
+<div class="lvr up" style="top:998px;animation-delay:3.4s"><div class="k">max</div><div class="v">아주 어려운 문제</div></div>
+<div class="sub up" style="top:1240px;animation-delay:.3s"><h2>medium에서 시작하고<br><em>필요할 때만 올리세요</em></h2></div>
+<script>
+for (const el of document.querySelectorAll(".typed")) {
+  const t0 = +el.dataset.t;
+  el.innerHTML = Array.from(el.textContent).map((c, k) => `<i style="animation-delay:${(t0 + k * 0.06).toFixed(2)}s">${c === " " ? "&nbsp;" : c}</i>`).join("");
+}
+window.seek = (ms) => { for (const a of document.getAnimations()) a.currentTime = ms; window.onSeek?.(ms); };
+</script>
+</body></html>

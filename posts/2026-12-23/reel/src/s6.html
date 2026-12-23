@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<base href="file:///Users/ldy/Projects/insta-ad/templates/">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="file:///Users/ldy/Projects/insta-ad/posts/2026-12-23/reel/src/common.css">
+<style>
+.big { position: absolute; left: 90px; right: 90px; top: 290px; height: 260px; border-radius: 32px; background: #15171A; border: 2px solid var(--line); display: flex; align-items: center; justify-content: center; gap: 24px; font-family: var(--mono); font-size: 130px; color: var(--amber); }
+.big span { color: var(--muted); }
+.mv { position: absolute; left: 90px; right: 90px; top: 610px; height: 240px; display: flex; align-items: stretch; gap: 30px; }
+.mv div { flex: 1; border-radius: 24px; background: rgba(38,42,48,.8); border: 2px solid var(--line); display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 36px; color: var(--muted); }
+.mv b { font-family: var(--mono); font-size: 62px; color: var(--cream); margin-top: 12px; }
+.mv .n { border-color: var(--amber); } .mv .n b { color: var(--amber); }
+.src { position: absolute; left: 0; right: 0; top: 1290px; text-align: center; font-size: 28px; color: var(--muted); line-height: 1.6; }
+</style></head><body>
+
+<div class="pill real">직접 확인 · Claude Code 2.1.355</div>
+<div class="big up" style="animation-delay:.1s"><span>&gt;</span>/effort</div>
+<div class="mv up" style="animation-delay:.4s"><div>Opus 5.5에 저장한 값<b>high</b></div><div class="n">Opus 5.6에서 시작한 값<b>medium</b></div></div>
+<div class="sub up" style="top:940px;animation-delay:.7s"><h2>저장한 effort는<br><em>넘어오지 않습니다</em></h2><p>업데이트했다면 한번 확인해 보세요</p></div>
+<div class="src fade" style="animation-delay:1.2s">출처: anthropic.com/claude-opus-5-6-and-sonnet-5-6<br>code.claude.com/docs/en/model-config</div>
+<script>
+for (const el of document.querySelectorAll(".typed")) {
+  const t0 = +el.dataset.t;
+  el.innerHTML = Array.from(el.textContent).map((c, k) => `<i style="animation-delay:${(t0 + k * 0.06).toFixed(2)}s">${c === " " ? "&nbsp;" : c}</i>`).join("");
+}
+window.seek = (ms) => { for (const a of document.getAnimations()) a.currentTime = ms; window.onSeek?.(ms); };
+</script>
+</body></html>
