@@ -29,7 +29,7 @@ if (await later.count()) await later.first().click();
 await page.getByRole("group", { name: "새로 만들기" }).getByRole("link").first().click();
 await page.locator("input[type=file]").setInputFiles(wd + "/reel.mp4");
 await sleep(6000);
-const ok = page.getByRole("button", { name: "확인" });
+const ok = page.getByRole("button", { name: "확인", exact: true });
 if (await ok.count()) await ok.first().click();
 const dlg = page.getByRole("dialog");
 await page.locator("svg[aria-label=\\"자르기 선택\\"]").click();
